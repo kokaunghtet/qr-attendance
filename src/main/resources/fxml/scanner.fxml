@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.school.qr_attendance.controller.ScannerController"
+            styleClass="app-root">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+            <VBox alignment="CENTER_LEFT" spacing="2">
+                <Label text="QR Attendance Scanner" styleClass="title"/>
+                <Label text="Scan student QR codes to record attendance" styleClass="subtitle"/>
+            </VBox>
+            <Button fx:id="startBtn" text="Start Scan" onAction="#onStart" styleClass="primary-btn"/>
+            <Button fx:id="stopBtn" text="Stop Scan" onAction="#onStop" disable="true" styleClass="secondary-btn"/>
+            <Button fx:id="closeDayBtn" text="Close Day (Mark Absent)" onAction="#onCloseDay" styleClass="danger-btn"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-pill"/>
+        </HBox>
+    </top>
+
+    <!-- Main content -->
+    <center>
+        <SplitPane dividerPositions="0.62" styleClass="content-split">
+            <!-- Camera panel -->
+            <StackPane styleClass="card card-camera">
+                <ImageView fx:id="cameraView" fitWidth="600" preserveRatio="true" styleClass="camera-view"/>
+            </StackPane>
+
+            <!-- Scanned list panel -->
+            <VBox styleClass="card card-table" spacing="0">
+                <VBox styleClass="table-panel-header" spacing="4">
+                    <Label text="Scanned Today" styleClass="section-title"/>
+                    <Label text="Students marked present in this session" styleClass="section-subtitle"/>
+                </VBox>
+                <TableView fx:id="scannedTable" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="140"/>
+                        <TableColumn fx:id="colProgram" text="Class" prefWidth="80"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+                        <TableColumn fx:id="colTime" text="Time" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>
